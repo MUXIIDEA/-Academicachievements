@@ -1,256 +1,104 @@
-# 校园班牌系统
+<div align="center">
 
-## 项目概述
+<img src="docs/assets/banner.svg" alt="校园班牌" width="100%">
 
-校园班牌系统是一个完整的校园信息化解决方案，包含后台管理系统、前端管理界面和Android一体机展示端。
+<br>
 
-### 系统架构
+**教室一体机上的电子班牌** —— 课表、通知、天气与班级信息一屏呈现，后台统一管理，全校教室同步更新。
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        校园班牌系统                           │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
-│  │  后端服务     │  │  管理后台     │  │  Android APP │     │
-│  │ Spring Boot  │  │   Vue.js     │  │   Compose    │     │
-│  └──────────────┘  └──────────────┘  └──────────────┘     │
-│         │                  │                  │             │
-│         └──────────────────┼──────────────────┘             │
-│                            │                                │
-│                    ┌───────┴───────┐                       │
-│                    │   MySQL/H2    │                       │
-│                    │    数据库      │                       │
-│                    └───────────────┘                       │
-└─────────────────────────────────────────────────────────────┘
-```
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![Android](https://img.shields.io/badge/Android-Kotlin%20%2F%20Compose-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/)
+[![Stars](https://img.shields.io/github/stars/MUXIIDEA/-Academicachievements?style=flat-square&color=f5c518)](https://github.com/MUXIIDEA/-Academicachievements/stargazers)
 
-## 项目结构
+[功能](#功能) · [系统架构](#系统架构) · [快速开始](#快速开始) · [项目结构](#项目结构) · [项目文档](校园班牌系统项目文档.md)
 
-```
-Academicachievements/
-├── backend/                    # 后端服务
-│   ├── src/main/java/
-│   │   └── com/school/classboard/
-│   │       ├── ClassBoardApplication.java    # 启动类
-│   │       ├── config/        # 配置类
-│   │       ├── controller/    # 控制器
-│   │       ├── service/       # 服务层
-│   │       ├── mapper/        # 数据访问层
-│   │       ├── entity/        # 实体类
-│   │       ├── dto/           # 数据传输对象
-│   │       └── common/        # 公共类
-│   ├── src/main/resources/
-│   │   ├── application.yml    # 配置文件
-│   │   └── db/init.sql        # 数据库初始化脚本
-│   └── pom.xml                # Maven配置
-│
-├── backend/admin-web/          # 前端管理界面
-│   ├── src/
-│   │   ├── api/               # API接口
-│   │   ├── components/        # 组件
-│   │   ├── views/             # 页面
-│   │   ├── router/            # 路由
-│   │   ├── store/             # 状态管理
-│   │   └── utils/             # 工具类
-│   ├── package.json
-│   └── vite.config.js
-│
-└── app/                        # Android应用
-    ├── src/main/java/com/bugmuxi/academicachievements/
-    │   ├── MainActivity.kt    # 主Activity
-    │   ├── data/              # 数据层
-    │   │   ├── api/           # API服务
-    │   │   ├── model/         # 数据模型
-    │   │   └── repository/    # 数据仓库
-    │   ├── ui/                # UI层
-    │   │   ├── components/    # UI组件
-    │   │   ├── screens/       # 屏幕
-    │   │   └── viewmodel/     # ViewModel
-    │   └── receiver/          # 广播接收器
-    └── build.gradle.kts
+</div>
+
+---
+
+## 功能
+
+| | |
+|---|---|
+| **班牌展示**<br>实时日期时间、天气、教室与班级信息；今日课表一目了然，当前 / 下节课程自动高亮，通知公告滚动播出。 | **教务管理**<br>班级、教室、课表、通知公告统一维护，改一次、全校班牌同步生效。 |
+| **用户管理**<br>分页查询、新增 / 修改 / 删除、密码重置、启用 / 禁用、角色分配。 | **接口齐全**<br>班牌数据、今日 / 当前 / 下节课表、通知列表均有 REST 接口，并附 OpenAPI 文档。 |
+
+## 系统架构
+
+```mermaid
+flowchart LR
+    subgraph 展示端
+        APP["Android 一体机<br/>Kotlin / Jetpack Compose"]
+    end
+    subgraph 管理端
+        WEB["管理后台<br/>Vue 3 / Element Plus"]
+    end
+    APP --> API["后端服务<br/>Spring Boot 3.2"]
+    WEB --> API
+    API --> DB[("MySQL 8 / H2")]
 ```
 
-## 技术栈
-
-### 后端服务
-- **框架**: Spring Boot 3.2.0
-- **ORM**: MyBatis Plus 3.5.5
-- **数据库**: MySQL 8.0+ / H2 (开发环境)
-- **安全**: Spring Security + JWT
-- **文档**: SpringDoc OpenAPI 3
-- **工具**: Hutool, Lombok, EasyExcel
-
-### 前端管理界面
-- **框架**: Vue 3.4
-- **构建工具**: Vite 5.0
-- **UI组件**: Element Plus 2.4
-- **状态管理**: Pinia 2.1
-- **路由**: Vue Router 4.2
-- **HTTP客户端**: Axios 1.6
-
-### Android应用
-- **语言**: Kotlin
-- **UI框架**: Jetpack Compose
-- **架构**: MVVM
-- **网络**: Retrofit 2.9
-- **图片加载**: Coil 2.5
-- **数据存储**: DataStore
-
-## 功能模块
-
-### 1. 用户管理
-- 用户列表查询（分页）
-- 用户新增、修改、删除
-- 密码管理（修改、重置）
-- 用户状态管理（启用/禁用）
-- 角色分配
-
-### 2. 班牌展示
-- 实时日期时间显示
-- 天气信息展示
-- 教室和班级信息
-- 今日课表展示
-- 当前/下节课程高亮
-- 通知公告滚动
-
-### 3. 教务管理
-- 班级管理
-- 教室管理
-- 课表管理
-- 通知公告管理
+| 层 | 技术 |
+|---|---|
+| 后端 | Spring Boot 3.2（Java 17）、MyBatis Plus、Spring Security + JWT、SpringDoc OpenAPI、Hutool、EasyExcel |
+| 管理后台 | Vue 3.4、Vite 5、Element Plus、Pinia、Vue Router、Axios |
+| Android 端 | Kotlin、Jetpack Compose（MVVM）、Retrofit、Coil、DataStore |
 
 ## 快速开始
 
 ### 后端服务
 
-1. **配置数据库**
-```yaml
-# application.yml
-spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/classboard
-    username: root
-    password: your_password
-```
+1. 准备 MySQL 8（开发环境也可用 H2），在 `backend/src/main/resources/application.yml` 里配置数据源。
+2. 初始化数据库：`mysql -u root -p < backend/src/main/resources/db/init.sql`
+3. 启动：
 
-2. **初始化数据库**
-```bash
-mysql -u root -p < backend/src/main/resources/db/init.sql
-```
-
-3. **启动服务**
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-访问: http://localhost:8080/api
-API文档: http://localhost:8080/api/swagger-ui.html
+启动后 API 在 `http://localhost:8080/api`，接口文档在 `http://localhost:8080/api/swagger-ui.html`。
 
-### 前端管理界面
+### 管理后台
 
-1. **安装依赖**
 ```bash
 cd backend/admin-web
 npm install
-```
-
-2. **启动开发服务器**
-```bash
 npm run dev
 ```
 
-访问: http://localhost:3000
+访问 `http://localhost:3000`。初始管理员账号见初始化脚本，**上线前务必修改默认口令并配置自己的 JWT 密钥**。
 
-默认账号: admin / 123456
+### Android 展示端
 
-### Android应用
+1. 把 App 里的 API 地址改成你的后端服务器地址。
+2. 用 Android Studio 打开项目，编译安装到教室一体机（minSdk 24 / targetSdk 34）。
 
-1. **配置API地址**
-```kotlin
-// RetrofitClient.kt
-private const val BASE_URL = "http://your-server-ip:8080/api/"
+生产部署时前端执行 `npm run build` 后将 `dist` 交给 Nginx，后端数据源与 JWT 密钥改用环境变量注入，并启用 HTTPS。更完整的说明见 [校园班牌系统项目文档.md](校园班牌系统项目文档.md)。
+
+## 项目结构
+
+```
+backend/                  后端服务（Spring Boot）
+  src/main/java/com/school/classboard/
+    controller/           接口层
+    service/              服务层
+    mapper/               数据访问（MyBatis Plus）
+    entity/ dto/ config/ common/
+  src/main/resources/     application.yml、db/init.sql
+  admin-web/              管理后台（Vue 3 + Vite）
+app/                      Android 一体机端（Kotlin + Compose）
+  src/main/java/com/bugmuxi/academicachievements/
+    data/                 API、模型、仓库
+    ui/                   组件、页面、ViewModel
+    receiver/             广播接收器
+校园班牌系统项目文档.md      完整项目文档
 ```
 
-2. **编译安装**
-使用Android Studio打开项目，编译并安装到设备
+## 参与贡献
 
-## API接口文档
-
-### 用户管理
-
-| 接口 | 方法 | 说明 |
-|------|------|------|
-| /api/system/user/list | GET | 获取用户列表 |
-| /api/system/user/{id} | GET | 获取用户详情 |
-| /api/system/user | POST | 新增用户 |
-| /api/system/user/{id} | PUT | 修改用户 |
-| /api/system/user/{id} | DELETE | 删除用户 |
-| /api/system/user/{id}/resetPassword | PUT | 重置密码 |
-| /api/system/user/{id}/status | PUT | 修改状态 |
-
-### 班牌展示
-
-| 接口 | 方法 | 说明 |
-|------|------|------|
-| /api/classboard/data | GET | 获取班牌数据(按教室ID) |
-| /api/classboard/data/device/{deviceId} | GET | 获取班牌数据(按设备ID) |
-| /api/classboard/schedule/today | GET | 获取今日课表 |
-| /api/classboard/schedule/current | GET | 获取当前课程 |
-| /api/classboard/schedule/next | GET | 获取下一节课 |
-| /api/classboard/notices | GET | 获取通知公告 |
-
-## 部署说明
-
-### 生产环境配置
-
-1. **后端服务**
-```yaml
-spring:
-  datasource:
-    url: jdbc:mysql://prod-db:3306/classboard
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-  
-jwt:
-  secret: ${JWT_SECRET}
-  expiration: 86400000
-```
-
-2. **前端部署**
-```bash
-npm run build
-# 将dist目录部署到Nginx
-```
-
-3. **Android应用**
-- 修改API地址为生产服务器
-- 签名打包APK
-- 安装到一体机设备
-
-### 注意事项
-
-1. **安全配置**
-- 修改默认密码
-- 配置JWT密钥
-- 启用HTTPS
-
-2. **性能优化**
-- 配置数据库连接池
-- 启用Redis缓存
-- 配置CDN加速
-
-3. **监控告警**
-- 配置日志收集
-- 设置性能监控
-- 配置异常告警
-
-## 开发团队
-
-- **项目名称**: 校园班牌系统
-- **版本**: V1.0.0
-- **开发人员**: TheBUGMUXI
+欢迎 Issue 与 PR，约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可证
 
